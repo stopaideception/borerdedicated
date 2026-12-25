@@ -39,14 +39,6 @@ function rewardForLevel(level) {
 function waitForLevel() {
   return 4 * HOUR;
 }
-
-function waitForLevel(level) {
-  for (const tier of WAIT_TIERS) {
-    if (level <= tier.maxRank) return tier.wait;
-  }
-  return MAX_WAIT;
-}
-
 // Любые имена полей из Blueprint: "User Score", "UserScore", "userScore",
 // "UserScore_3_ABC...GUID" приводятся к нужному полю.
 const FIELD_MAP = {
