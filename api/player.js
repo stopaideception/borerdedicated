@@ -17,28 +17,28 @@ function firebaseApp() {
   return getApps()[0];
 }
 
+// Очки по рангам
 const REWARD_TIERS = [
-  { maxRank: 4,  reward: 50  },
-  { maxRank: 9,  reward: 70  },
-  { maxRank: 14, reward: 100 },
-  { maxRank: 19, reward: 120 },
-  { maxRank: 24, reward: 140 },
-  { maxRank: 29, reward: 160 }
+  { maxRank: 7,  reward: 50  },
+  { maxRank: 14, reward: 60  },
+  { maxRank: 21, reward: 70  },
+  { maxRank: 28, reward: 90  },
+  { maxRank: 35, reward: 100 },
+  { maxRank: 42, reward: 120 },
+  { maxRank: 49, reward: 140 }
 ];
-const MAX_TIER_REWARD = 160;
 
 function rewardForLevel(level) {
-  for (const tier of REWARD_TIERS) {
-    if (level <= tier.maxRank) return tier.reward;
-  }
-  return MAX_TIER_REWARD;
+  const tier = REWARD_TIERS.find(t => level <= t.maxRank);
+  if (tier) return tier.reward;
+  // Ранг 50 и выше: случайно от 50 до 200, кратно 10
+  return 50 + 10 * Math.floor(Math.random() * 16);
 }
 
-const WAIT_TIERS = [
-  { maxRank: 14, wait: 3 * HOUR },
-  { maxRank: 29, wait: 4 * HOUR }
-];
-const MAX_WAIT = 5 * HOUR;
+// Ожидание: 4 часа для всех рангов
+function waitForLevel() {
+  return 4 * HOUR;
+}
 
 function waitForLevel(level) {
   for (const tier of WAIT_TIERS) {
